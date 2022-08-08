@@ -1,11 +1,16 @@
-The Lightbox project is an experimental photography box made to help examine new subjects for computer vision.  It's essentially a photography box with automated UV, IR, and RGBW lighting coupled with 1 or more cameras with 1 or more filters. I've built a prototype system, and am in the process of bringing it up the first time. I'll be documenting it as I solidify designs and code.
+The Lightbox project is an experimental photography box made to help examine new subjects for computer vision.  
+It's essentially a photography box with automated UV, IR, and RGBW lighting coupled with 1 or more cameras 
+with 1 or more filters. I've built a prototype system, and am in the process of bringing it up the first 
+time. I'll be documenting it as I solidify it.
 
 Right now, for hardware it's using:
-- [Adafruit Feather RP2040 ](https://learn.adafruit.com/adafruit-feather-rp2040-pico/pinouts)
-- A gutted [Neewer Photo Studio Box](https://www.amazon.com/gp/product/B08QRHXC92)
+- [Ai-Thinker ESP32-CAM board](http://www.ai-thinker.com/pro_view-24.html)
+  (You can find these cheap on Amazon and similar sites)
+- [Adafruit AW9523 GPIO Expander](https://www.adafruit.com/product/4886)
+- [Adafruit 4-Channel I2C-safe Bi-directional Logic Level Converter](https://www.adafruit.com/product/757)
+- Custom test box
 - [Relay boards](https://www.amazon.com/gp/product/B08PP8HXVD)
 - [IR LED strips](https://www.amazon.com/gp/product/B09SHR3L4L)
-- [Arducam (IR LEDs removed, IRCUT hardwared to a relay)](https://www.amazon.com/gp/product/B0829HZ3Q7)
 - [Adafruit UV Neopixels](https://www.adafruit.com/product/3851)
 - [Adafruit RGBW Neopixels](https://www.adafruit.com/product/2832)
 - [Clicky buttons](https://www.adafruit.com/product/1010)
@@ -15,10 +20,14 @@ Right now, for hardware it's using:
 - [12V/USB battery](https://www.amazon.com/gp/product/B00ME3ZH7C)
 - [Power supply](https://www.amazon.com/gp/product/B07MXXXBV8)
 - [12V pigtails](https://www.amazon.com/dp/B072BXB2Y8)
-... and probably some assorted mounting hardware.
+... and assorted hardware.
 
 I also have some various filters and optics I'm planning to incorporate as I progress.
 
-Embedded-wise, I've built a basic interface for all the hardware in [CircuitPython](https://learn.adafruit.com/welcome-to-circuitpython/what-is-circuitpython) that allows the lights and IR-cut filter to be controlled via the Feather. That's all in [./firmware](https://github.com/devellison/lightbox/tree/main/firmware).
+This will probably become a custom PCB that you drop modules into, although what stays as modules and what is included in the board design is TBD.
 
-Currently my main focus is on [ZebralCam](https://github.com/devellison/lightbox/tree/main/camera), a library for camera handling for Win32 and Ubuntu, because OpenCV's camera control has frustrated me a few times in systems I didn't have an SDK for.
+Embedded-wise, I've built firmware for an ESP32-CAM using [Espressif's ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) framework.
+The firmware supports a set of commands via USB-Serial or HTTP and can stream video in a rudimentary manner.
+It also provides a basic website for testing / configuration.
+
+This is still actively under development, but the camera can now be opened with Zebral's CameraHttp class.
